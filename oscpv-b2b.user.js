@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         OSCPV B2B — Пошук полісів (Odoo + Universalna)
 // @namespace    universalna.oscpv.b2b
-// @version      1.0.6-b2b
+// @version      1.0.7-b2b
 // @description  B2B: пакетний пошук полісів ОСЦПВ для юридичних осіб за ЄДРПОУ
 // @author       custom
 // @match        https://odoo.icu.int/*
@@ -283,13 +283,15 @@
                                     <span class="oscpv2-results-label" id="oscpv2-results-label">полісів</span>
                                 </div>
                             </div>
-                            <div class="oscpv2-tabs" id="oscpv2-tabs" role="tablist">
-                                ${VEHICLE_GROUPS.map((g, i) => `
-                                    <button type="button" class="oscpv2-tab ${i === 0 ? 'active' : ''}" data-tab="${g.id}">
-                                        ${g.emoji ? g.emoji + ' ' : ''}${g.label}
-                                        <span class="oscpv2-tab-count" data-tab-count="${g.id}">0</span>
-                                    </button>
-                                `).join('')}
+                            <div class="oscpv2-tabs-wrap">
+                                <div class="oscpv2-tabs" id="oscpv2-tabs" role="tablist">
+                                    ${VEHICLE_GROUPS.map((g, i) => `
+                                        <button type="button" class="oscpv2-tab ${i === 0 ? 'active' : ''}" data-tab="${g.id}">
+                                            ${g.emoji ? g.emoji + ' ' : ''}${g.label}
+                                            <span class="oscpv2-tab-count" data-tab-count="${g.id}">0</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
                             </div>
                         </div>
 
@@ -608,13 +610,43 @@
             #oscpv2-modal .oscpv2-results-label { font-size: 13px; color: #8a8189; }
 
             /* TABS */
+            #oscpv2-modal .oscpv2-tabs-wrap {
+                position: relative;
+                margin: 0 -2px;
+            }
+            #oscpv2-modal .oscpv2-tabs-wrap::after {
+                content: '';
+                position: absolute;
+                top: 0; bottom: 0; right: 0;
+                width: 24px;
+                background: linear-gradient(to right, transparent, #ffffff 70%);
+                pointer-events: none;
+                opacity: 0.85;
+            }
             #oscpv2-modal .oscpv2-tabs {
                 display: flex; gap: 4px;
                 border-bottom: 1px solid #ebe4dc;
-                margin: 0 -2px;
                 overflow-x: auto;
+                overflow-y: hidden;
+                scroll-behavior: smooth;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+                scrollbar-color: #d4ccc4 transparent;
+                padding-bottom: 2px;
             }
-            #oscpv2-modal .oscpv2-tabs::-webkit-scrollbar { display: none; }
+            #oscpv2-modal .oscpv2-tabs::-webkit-scrollbar {
+                height: 6px;
+            }
+            #oscpv2-modal .oscpv2-tabs::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            #oscpv2-modal .oscpv2-tabs::-webkit-scrollbar-thumb {
+                background: #d4ccc4;
+                border-radius: 3px;
+            }
+            #oscpv2-modal .oscpv2-tabs::-webkit-scrollbar-thumb:hover {
+                background: #b3aaa8;
+            }
             #oscpv2-modal .oscpv2-tab {
                 background: none; border: none; cursor: pointer;
                 padding: 10px 14px;
